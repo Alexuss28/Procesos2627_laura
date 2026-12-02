@@ -100,7 +100,23 @@ const PreferenciasNotificaciones = (() => {
             return finDeCurso(inicio);
         }
         if (unidad === "mes") {
-            return new Date(inicio.getFullYear(), inicio.getMonth() + valor, inicio.getDate());
+            const diaOriginal = inicio.getDate();
+
+            const fechaDestino = new Date(
+                inicio.getFullYear(),
+                inicio.getMonth() + valor,
+                1
+            );
+
+            const ultimoDiaMes = new Date(
+                fechaDestino.getFullYear(),
+                fechaDestino.getMonth() + 1,
+                0
+            ).getDate();
+
+            fechaDestino.setDate(Math.min(diaOriginal, ultimoDiaMes));
+
+            return fechaDestino;
         }
         if (unidad === "dias") {
             return new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + valor);
